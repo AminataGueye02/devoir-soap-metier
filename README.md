@@ -1,4 +1,4 @@
-#📘 Devoir SOAP - Architecture Métier & Service
+# Devoir SOAP - Architecture Métier & Service
 # Objectif du projet
 Ce projet illustre l’implémentation d’un système SOAP en Java avec une architecture modulaire Maven multi-modules, comprenant :
 
@@ -26,21 +26,37 @@ IDE : Eclipse / IntelliJ
 # Structure du projet
 
 devoir-soap-metier/
+
 │
+
 ├── metier/                 → Module contenant la logique métier
+
 │   ├── entity/             → Entités JPA (Sector, Classe)
+
 │   ├── dto/                → Objets de transfert de données
+
 │   ├── dao/                → Interfaces et implémentations DAO
+
 │   ├── service/            → Interfaces et implémentations métier
+
 │   ├── mapper/             → Conversion Entity <-> DTO
+
 │   ├── config/             → Connexion MySQL
+
 │   └── exception/          → Classe NotFoundException
+
 │
+
 ├── soap/                   → Module exposant les services SOAP
+
 │   ├── endpoint/           → Webservices (DevoirServiceImpl)
+
 │   └── webapp/WEB-INF/     → Configuration web.xml & sun-jaxws.xml
+
 │
+
 ├── pom.xml                 → POM parent
+
 # Description des packages
 # entity
 Sector.java, Classe.java : contiennent les champs de base avec getters/setters
@@ -76,14 +92,19 @@ Le projet utilise une base MySQL. Voici le script SQL à exécuter :
 
 CREATE DATABASE soap_db;
 
+
 USE soap_db;
 
+
 CREATE TABLE sectors (
+
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL
 );
 
+
 CREATE TABLE classes (
+
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     sector_id INT,
